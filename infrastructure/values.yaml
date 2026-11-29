@@ -3,12 +3,8 @@ deployments:
   volumeMounts:
     - name: .workspace
       mountPath: /home/core/.workspace
-    - name: Development
-      mountPath: /home/core/Development
-    - name: Downloads
-      mountPath: /home/core/Downloads
     - name: Projects
-      mountPath: /home/core/Projects  
+      mountPath: /home/core/Projects
 
 services:
   chromium:
