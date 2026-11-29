@@ -1,9 +1,9 @@
-.PHONY: kube validate play down resources workspace gateway-alias tls certificate mkcert
+.PHONY: down gateway-alias init kube play resources sync validate workspace tls certificate mkcert
 
 export NAMESPACE := workspace
 export IMAGE_PULL_POLICY := IfNotPresent
 
-kube validate play down resources workspace gateway-alias:
+down gateway-alias init kube play resources sync validate workspace:
 	$(MAKE) -f Makefile.skel $@
 
 # Generate a local development TLS certificate for localhost subdomains
