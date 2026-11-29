@@ -40,7 +40,7 @@
         "url": "https://presswork.appfusion.workspace-gateway-pod:8443/api/mcp",
         "oauth": false,
         "headers": {
-          "Authorization": "Bearer 1b9f2e11-e0f1-44f9-8ca3-f60c3378aacb"
+          "Authorization": "Bearer c0922fbe-1d86-4891-9f9c-3d12b9a6bbf4"
         }
       }
     }

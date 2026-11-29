@@ -1,5 +1,7 @@
 .PHONY: down gateway-alias init kube play resources sync validate workspace tls certificate mkcert
 
+include .env.skel
+
 export NAMESPACE := workspace
 export IMAGE_PULL_POLICY := IfNotPresent
 
