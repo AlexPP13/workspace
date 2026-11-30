@@ -30,3 +30,6 @@ infrastructure/kube.yaml
 
 # Certificates
 infrastructure/**/*.crt
+
+# OpenCode runtime credentials
+/infrastructure/state/workspace/.config/opencode/service.json

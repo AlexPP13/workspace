@@ -177,21 +177,21 @@ spec:
 
         - name: config.yaml
           hostPath:
-            path: /home/core/Development/workspace/infrastructure/configs/hermes/config.yaml
+            path: /home/core/.workspace/infrastructure/configs/hermes/config.yaml
             type: File
         - name: jobs.json
           hostPath:
-            path: /home/core/Development/workspace/infrastructure/configs/hermes/jobs.json
+            path: /home/core/.workspace/infrastructure/configs/hermes/jobs.json
             type: File
 
         - name: auth.json
           hostPath:
-            path: /home/core/Development/workspace/infrastructure/secrets/hermes/auth.json
+            path: /home/core/.workspace/infrastructure/secrets/hermes/auth.json
             type: File
 
         - name: .hermes
           hostPath:
-            path: /home/core/Development/workspace/infrastructure/state/hermes/.hermes
+            path: /home/core/.workspace/infrastructure/state/hermes/.hermes
             type: Directory
 
         - name: podman.sock
