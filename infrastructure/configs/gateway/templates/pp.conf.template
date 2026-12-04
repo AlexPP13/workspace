@@ -18,6 +18,12 @@ server {
       proxy_pass http://$upstream;
   }
 
+  location /v1/reportsearches {
+      set $upstream $pp_namespace-pp3-reportservice-pod:8260;
+      include /etc/nginx/includes/proxy.conf;
+      proxy_pass http://$upstream;
+  }
+
   location / {
       set $upstream $pp_namespace-pp3-frontend-pod:8090;
       include /etc/nginx/includes/proxy.conf;
