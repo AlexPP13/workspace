@@ -65,10 +65,4 @@ server {
 #       include /etc/nginx/includes/proxy.conf;
 #       proxy_pass http://$upstream;
 #   }
-
-#   location /v1/custom-record-layout {
-#       set $upstream $pp_namespace-pp3-customservice-pod:8260;
-#       include /etc/nginx/includes/proxy.conf;
-#       proxy_pass http://$upstream;
-#   }
 }
