@@ -4,6 +4,8 @@ ARG USER=core
 ARG UID=1001
 ARG GID=0
 ARG HOME=/home/${USER}
+ARG COURSIER_VERSION=2.1.27
+ARG SBT_VERSION=2.1.2
 
 LABEL name="AlexStorm1313/core" \
     vendor="AlexStorm1313" \
@@ -49,7 +51,9 @@ RUN --mount=type=cache,id=core-dnf5,target=/var/cache/libdnf5 \
     fira-code-fonts \
     gcc \
     git \
+    gzip \
     hostname \
+    java-25-openjdk-devel \
     libpq-devel \
     nodejs \
     npm \
@@ -67,6 +71,18 @@ RUN --mount=type=cache,id=core-dnf5,target=/var/cache/libdnf5 \
     unzip \
     uv \
     which
+
+# Keep Scala launchers on the system PATH, outside mounted home directories.
+RUN --mount=type=cache,id=core-coursier,target=/var/cache/coursier \
+    bash -o pipefail -c 'curl -fsSL "https://github.com/coursier/coursier/releases/download/v${COURSIER_VERSION}/cs-x86_64-pc-linux.gz" | gzip -dc > /usr/local/bin/cs' && \
+    chmod 0755 /usr/local/bin/cs && \
+    COURSIER_CACHE=/var/cache/coursier /usr/local/bin/cs install --install-dir /usr/local/bin metals scala-cli
+
+# Install the sbt distribution so its runner can find its bundled files.
+RUN curl -fsSL "https://github.com/sbt/sbt/releases/download/v${SBT_VERSION}/sbt-${SBT_VERSION}.zip" -o /tmp/sbt.zip && \
+    unzip -q /tmp/sbt.zip -d /opt && \
+    rm /tmp/sbt.zip && \
+    ln -s /opt/sbt/bin/sbt /usr/local/bin/sbt
 
 # Install home-directory tools as the runtime user, with group access for GID 0.
 USER ${UID}:${GID}
