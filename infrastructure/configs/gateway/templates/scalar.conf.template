@@ -5,12 +5,21 @@ server {
 
     include /etc/nginx/includes/ssl.conf;
 
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=5s ipv6=off;
+    resolver_timeout 2s;
+
+    location = /v1/workflow/openapi.json {
+        limit_except GET {
+            deny all;
+        }
+
+        include /etc/nginx/includes/proxy.conf;
+        set $workflow_upstream pp-grc-workflow-service-pod:3000;
+        proxy_pass http://$workflow_upstream/v1/workflow/openapi.json;
+    }
+
     location / {
         include /etc/nginx/includes/proxy.conf;
-
-        resolver ${NGINX_LOCAL_RESOLVERS} valid=5s ipv6=off;
-        resolver_timeout 2s;
-
         set $upstream workspace-scalar-pod:8080;
         proxy_pass http://$upstream;
     }
