@@ -18,6 +18,26 @@ server {
         proxy_pass http://$workflow_upstream/v1/workflow/openapi.json;
     }
 
+    location = /v2/tasks/openapi.json {
+        limit_except GET {
+            deny all;
+        }
+
+        include /etc/nginx/includes/proxy.conf;
+        set $workflow_upstream pp-grc-task-service-pod:3000;
+        proxy_pass http://$workflow_upstream/v2/tasks/openapi.json;
+    }
+
+    location = /v1/timers/openapi.json {
+        limit_except GET {
+            deny all;
+        }
+
+        include /etc/nginx/includes/proxy.conf;
+        set $workflow_upstream pp-grc-timer-service-pod:3000;
+        proxy_pass http://$workflow_upstream/v1/timers/openapi.json;
+    }
+
     location / {
         include /etc/nginx/includes/proxy.conf;
         set $upstream workspace-scalar-pod:8080;
