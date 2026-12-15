@@ -21,5 +21,13 @@ spec:
           imagePullPolicy: {{ .Values.deployments.containers.pullPolicy }}
           env:
             - name: API_REFERENCE_CONFIG
-              value: '{"sources":[{"url": "/v1/workflow/openapi.json", "title": "Workflow"}, {"url": "/v1/timers/openapi.json", "title": "Timers"}, {"url": "/v2/tasks/openapi.json", "title": "Tasks"}],"theme": "purple"}'
+              value: >-
+                {
+                  "sources": [
+                    {"title": "Workflow API", "url": "/v1/workflow/openapi.json"},
+                    {"title": "Timers API", "url": "/v1/timers/openapi.json"},
+                    {"title": "Tasks API", "url": "/v2/tasks/openapi.json"}
+                  ],
+                  "theme": "purple"
+                }
 {{ end }}

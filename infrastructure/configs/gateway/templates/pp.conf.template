@@ -6,6 +6,12 @@ server {
   resolver ${NGINX_LOCAL_RESOLVERS} valid=5s ipv6=off;
   resolver_timeout 2s;
 
+  location /v2/timers {
+      set $upstream $pp_namespace-grc-timer-service-pod:3010;
+      include /etc/nginx/includes/proxy.conf;
+      proxy_pass http://$upstream;
+  }
+
   location /v2/tasks {
       set $upstream $pp_namespace-grc-task-service-pod:3000;
       include /etc/nginx/includes/proxy.conf;
