@@ -6,6 +6,12 @@ server {
   resolver ${NGINX_LOCAL_RESOLVERS} valid=5s ipv6=off;
   resolver_timeout 2s;
 
+  location /v2/tasks {
+      set $upstream $pp_namespace-grc-task-service-pod:3000;
+      include /etc/nginx/includes/proxy.conf;
+      proxy_pass http://$upstream;
+  }
+
   location /v1/workflow {
       set $upstream $pp_namespace-grc-workflow-service-pod:3000;
       include /etc/nginx/includes/proxy.conf;
