@@ -34,7 +34,7 @@ server {
         }
 
         include /etc/nginx/includes/proxy.conf;
-        set $workflow_upstream pp-grc-timer-service-pod:3000;
+        set $workflow_upstream pp-grc-timer-service-pod:3010;
         proxy_pass http://$workflow_upstream/v1/timers/openapi.json;
     }
 
